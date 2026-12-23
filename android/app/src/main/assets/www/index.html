@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="description" content="Duo Breaker — Wii-era 3D Arkanoid brick breaker designed for the Retroid Pocket Duo dual-screen handheld." />
+    <title>Duo Breaker — Retroid Pocket Duo 3D Arcade</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2329a8ff'/%3E%3Crect x='10' y='14' width='20' height='12' rx='4' fill='%23ff5a67'/%3E%3Crect x='34' y='14' width='20' height='12' rx='4' fill='%23ffd23f'/%3E%3Ccircle cx='32' cy='38' r='6' fill='%23fff'/%3E%3Crect x='14' y='48' width='36' height='8' rx='4' fill='%23fff'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-C1XpkbL7.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Ck3VdoaZ.css">
+  </head>
+  <body>
+    <div id="app-root" class="mode-dual">
+      <!-- Top Screen (16:9 · 640x360 ×3 or 960x540 ×2 -> 1920x1080) -->
+      <section id="top-screen-shell" class="screen-shell top-shell" aria-label="Primary 3D game display">
+        <div class="screen-bezel top-bezel">
+          <div class="screen-viewport top-viewport">
+            <canvas id="game-canvas"></canvas>
+            <canvas id="overlay-canvas"></canvas>
+          </div>
+          <div class="screen-spec" id="top-spec-label">5.5" 16:9 · 640×360 ×3 → 1920×1080</div>
+        </div>
+      </section>
+
+      <!-- Subtle Retroid Pocket Duo Hinge Bar (visible only in desktop simulator mode) -->
+      <div id="hinge-bar" aria-hidden="true">
+        <span class="hinge-pill"></span>
+        <span class="hinge-title">DUO BREAKER · SD INTEGER UPSCALE</span>
+        <span class="hinge-pill"></span>
+      </div>
+
+      <!-- Bottom Screen (4:3 · 640x480 ×2 -> 1280x960) -->
+      <section id="bottom-screen-shell" class="screen-shell bottom-shell" aria-label="Secondary 4:3 touchpad display">
+        <div class="screen-bezel bottom-bezel">
+          <div class="screen-viewport bottom-viewport">
+            <canvas id="touchdeck-canvas"></canvas>
+          </div>
+          <div class="screen-spec" id="bottom-spec-label">4.5" 4:3 · 640×480 ×2 → 1280×960</div>
+        </div>
+      </section>
+
+      <!-- Compact desktop controls legend outside the device shell -->
+      <footer id="desktop-hint">
+        <span>Mouse/Touch bottom pad for 1:1 paddle</span>
+        <span>·</span>
+        <span>A/D or Arrows + Space (or Gamepad)</span>
+        <span>·</span>
+        <span>1/2: 360p/540p</span>
+        <span>·</span>
+        <span>F: Integer/Smooth</span>
+        <span>·</span>
+        <span>Q/E: Stage</span>
+      </footer>
+    </div>
+
+  </body>
+</html>

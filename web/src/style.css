@@ -1,0 +1,197 @@
+:root {
+  --bg-top: #d9ecfa;
+  --bg-bottom: #b9d7ef;
+  --shell-light: #f6f9fc;
+  --shell-mid: #e6edf4;
+  --shell-edge: #c7d5e4;
+  --bezel-dark: #1d2630;
+  --text-muted: #4b6d8c;
+  --accent: #1d9bf0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: linear-gradient(180deg, var(--bg-top) 0%, #eaf4fc 48%, var(--bg-bottom) 100%);
+}
+
+/* =========================================================
+   DESKTOP DUAL-SCREEN CLAMSHELL SIMULATOR (?display=dual)
+   ========================================================= */
+#app-root.mode-dual {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 10px 14px 8px;
+}
+
+.mode-dual .screen-bezel {
+  background: linear-gradient(180deg, var(--shell-light), var(--shell-mid));
+  border: 1px solid #ffffff;
+  box-shadow:
+    0 12px 28px rgba(18, 56, 94, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  padding: 10px 12px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.mode-dual .top-bezel {
+  border-radius: 20px 20px 10px 10px;
+}
+
+.mode-dual .bottom-bezel {
+  border-radius: 10px 10px 24px 24px;
+}
+
+.mode-dual .screen-viewport {
+  background: #0d1620;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: inset 0 0 0 2px #1a2430;
+}
+
+/* Proportional to Retroid Pocket Duo physical screens:
+   Top 5.5" 16:9 (~48% height), Bottom 4.5" 4:3 (~39% height) */
+.mode-dual .top-viewport {
+  height: min(46vh, 39vw);
+  aspect-ratio: 16 / 9;
+}
+
+.mode-dual .bottom-viewport {
+  height: min(37vh, 38vw);
+  aspect-ratio: 4 / 3;
+}
+
+.screen-spec {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+#hinge-bar {
+  width: min(44vw, 430px);
+  height: 16px;
+  background: linear-gradient(180deg, #b8cadb 0%, #e7eef6 45%, #a8bdd1 100%);
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  box-shadow: 0 4px 10px rgba(24, 58, 92, 0.22);
+  z-index: 2;
+  margin: -3px 0;
+}
+
+.hinge-pill {
+  width: 24px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.hinge-title {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #365a7a;
+}
+
+#desktop-hint {
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #3b5f80;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  opacity: 0.9;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+#overlay-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* =========================================================
+   NATIVE FULLSCREEN SINGLE-DISPLAY MODES (?display=top|bottom)
+   Used by Retroid Pocket Duo Android Dual-Screen Presentation!
+   ========================================================= */
+#app-root.mode-top,
+#app-root.mode-bottom {
+  width: 100vw;
+  height: 100vh;
+  background: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.mode-top #hinge-bar,
+.mode-top #bottom-screen-shell,
+.mode-top #desktop-hint,
+.mode-top .screen-spec,
+.mode-bottom #hinge-bar,
+.mode-bottom #top-screen-shell,
+.mode-bottom #desktop-hint,
+.mode-bottom .screen-spec {
+  display: none;
+}
+
+.mode-top .screen-shell,
+.mode-top .screen-bezel,
+.mode-bottom .screen-shell,
+.mode-bottom .screen-bezel {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000000;
+  padding: 0;
+  border: none;
+  box-shadow: none;
+}
+
+.mode-top .top-viewport {
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  position: relative;
+}
+
+.mode-bottom .bottom-viewport {
+  width: min(100vw, calc(100vh * 4 / 3));
+  height: min(100vh, calc(100vw * 3 / 4));
+  position: relative;
+}
